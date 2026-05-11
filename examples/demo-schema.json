@@ -1,0 +1,139 @@
+{
+  "formId": "demo-form",
+  "formName": "示例表单",
+  "version": "1.0.0",
+  "description": "演示表单规则引擎的各种功能",
+  "fields": [
+    {
+      "id": "field-1",
+      "type": "text",
+      "label": "姓名",
+      "name": "name",
+      "required": true,
+      "placeholder": "请输入姓名",
+      "defaultValue": ""
+    },
+    {
+      "id": "field-2",
+      "type": "number",
+      "label": "年龄",
+      "name": "age",
+      "required": false,
+      "placeholder": "请输入年龄",
+      "defaultValue": 0,
+      "min": 0,
+      "max": 150,
+      "step": 1
+    },
+    {
+      "id": "field-3",
+      "type": "select",
+      "label": "是否有工作经验",
+      "name": "hasExperience",
+      "required": false,
+      "options": [
+        { "label": "无经验", "value": "no" },
+        { "label": "1年以内", "value": "1" },
+        { "label": "1-3年", "value": "3" },
+        { "label": "3年以上", "value": "more" }
+      ],
+      "defaultValue": "no",
+      "multiple": false
+    },
+    {
+      "id": "field-4",
+      "type": "text",
+      "label": "工作单位",
+      "name": "company",
+      "required": false,
+      "placeholder": "请输入工作单位",
+      "defaultValue": ""
+    },
+    {
+      "id": "field-5",
+      "type": "date",
+      "label": "开始日期",
+      "name": "startDate",
+      "required": false,
+      "placeholder": "选择开始日期",
+      "defaultValue": ""
+    },
+    {
+      "id": "field-6",
+      "type": "date",
+      "label": "结束日期",
+      "name": "endDate",
+      "required": false,
+      "placeholder": "选择结束日期",
+      "defaultValue": ""
+    },
+    {
+      "id": "field-7",
+      "type": "number",
+      "label": "数量",
+      "name": "quantity",
+      "required": false,
+      "placeholder": "请输入数量",
+      "defaultValue": 0
+    },
+    {
+      "id": "field-8",
+      "type": "number",
+      "label": "单价",
+      "name": "price",
+      "required": false,
+      "placeholder": "请输入单价",
+      "defaultValue": 0
+    },
+    {
+      "id": "field-9",
+      "type": "number",
+      "label": "总价",
+      "name": "total",
+      "required": false,
+      "placeholder": "自动计算",
+      "defaultValue": 0,
+      "readonly": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule-1",
+      "type": "visibility",
+      "name": "有工作经验时显示工作单位",
+      "description": "当\"是否有工作经验\"不等于\"no\"时，显示工作单位字段",
+      "enabled": true,
+      "condition": {
+        "operator": "notEqual",
+        "field": "hasExperience",
+        "value": "no"
+      },
+      "targetField": "company"
+    },
+    {
+      "id": "rule-2",
+      "type": "validation",
+      "name": "结束日期必须晚于开始日期",
+      "description": "结束日期必须大于开始日期",
+      "enabled": true,
+      "condition": {
+        "operator": "lessThanOrEqual",
+        "field": "endDate",
+        "refField": "startDate"
+      },
+      "errorMessage": "结束日期必须晚于开始日期"
+    },
+    {
+      "id": "rule-3",
+      "type": "calculation",
+      "name": "计算总价",
+      "description": "总价 = 数量 × 单价",
+      "enabled": true,
+      "operation": "multiply",
+      "fields": ["quantity", "price"],
+      "targetField": "total",
+      "defaultValue": 0
+    }
+  ],
+  "createdAt": "2026-04-27T00:00:00Z"
+}
